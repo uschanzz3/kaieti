@@ -1,0 +1,679 @@
+<!doctype html>
+<!-- 本文と画像の設定。各セクションは日本語コメントから探せます。 -->
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#090b15">
+    <meta name="description" content="カイエティ">
+    <title>カイエティ</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/shippori-mincho-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/shippori-mincho-500.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preload" as="image" href="assets/images/hero.webp" fetchpriority="high">
+  </head>
+  <body>
+    <!-- 金細工の飾り。外部ファイルへの参照を使わず、ローカルでも表示する。 -->
+    <svg class="ornament-library" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="insignia" viewBox="0 0 48 70">
+          <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M24 2l3.5 6-3.5 4.5L20.5 8zM22.6 11v11m2.8-11v11M21 15l6-2m-6 6 6-2"/>
+            <path d="M20 24C11 24 10 18 4 21c-3 2 0 6 2 3 6-1 9 4 15 3m7-3c9 0 10-6 16-3 3 2 0 6-2 3-6-1-9 4-15 3"/>
+            <path d="M24 19l5 6-5 6-5-6zM20.5 28L21 47l3 20 3-20 .5-19M24 32v31M16 30l3 5m13-5-3 5"/>
+          </g>
+          <path fill="currentColor" d="M24 3v8l-2.8-3zm0 28 3-3-.5 19L24 64zM3 21q5-2 9 1l8 3q-6 0-11-2z"/>
+          <path fill="var(--jewel, #9bbdd7)" d="M24 21.2l3 3.8-3 3.8-3-3.8z"/>
+        </symbol>
+        <symbol id="rose-bloom" viewBox="0 0 60 56">
+          <g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M12 14C9 6 18 3 24 6c5-5 15-4 18 3 7-2 13 5 11 12 5 5 4 16-4 20-1 7-11 12-19 9-7 5-18 0-19-8C2 40 1 29 7 23c-2-5 1-8 5-9Z"/>
+            <path d="M7 23c-1 5 3 11 11 13 9 2 12 10 12 14m-19-8c12 4 17-4 22-8 7-5 13-4 16-14 1-4-2-10-7-11M12 14c8-3 16 6 18 11m-17-12c6 9-5 15 9 24m31-16c-5 8-2 21-17 21l-5-1m-1 9c7-7 0-16-16-23M24 6c12 2 9 9 19 11 6 1 5 6 5 6"/>
+            <path d="M18 15c3-6 13-6 19-1m5 3c1 11-8 14-16 16m-10-8c6-5 15-3 20 3m-14-9c1-5 12-6 17 2 0 3-6 5-6 5m-4-6c5-5 7 4 1 4m-8 3c2 1 6 1 9 0"/>
+          </g>
+          <path fill="currentColor" opacity=".22" d="M7 23c2 8 12 10 16 15C9 37 5 32 7 23M26 7c8-6 14 0 15 7-7 1-6-6-15-7m12 28q9-2 13-11c-4 17-19 18-19 14z"/>
+        </symbol>
+        <symbol id="water-glass" viewBox="0 0 58 62">
+          <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M29 4C26 17 16 23 16 32a13 13 0 0 0 26 0C42 23 32 17 29 4Z"/>
+            <path d="M24 25q-9 12 3 15M17 41c-24 9 48 9 24 0M11 39c-27 11 25 20 42 8q6-5-6-8M18 56q11 2 22 0"/>
+          </g>
+          <path fill="currentColor" d="M29 20c0 10-6 10-6 14 1 3 5 6 9 5 8-3 0-12-3-19Z" opacity=".24"/>
+        </symbol>
+        <symbol id="filigree" viewBox="0 0 108 21">
+          <path fill="none" stroke="currentColor" stroke-width=".85" d="M0 11h50c19 0 24-9 36-8 13 1 9 14 2 11-4-2-1-6 1-5M51 11c23 0 22 8 33 7 10-1 11-8 24-8M68 11c12 0 12-5 18-5"/>
+          <path fill="currentColor" d="m25 11 6-1.5 6 1.5-6 1.5zm37 3c14 0 12 8 22 5-10 1-7-8-22-5M56 9c13 1 15-7 22-7-12-1-10 5-22 7zm41-3 4 1-2 1z"/>
+          <circle cx="74" cy="11" r="1" fill="currentColor"/>
+        </symbol>
+        <symbol id="gilt-corner" viewBox="0 0 60 60">
+          <g fill="none" stroke="currentColor" stroke-width=".85" stroke-linecap="round">
+            <path d="M2 57V2h55M7 29V7h22M11 10c16 14 24-8 31 1 4 6-6 6-4 1M10 11c14 16-8 24 1 31 6 4 6-6 1-4"/>
+            <path d="M15 15c12 3 11 11 19 10M15 15c3 12 11 11 10 19M5 50l-3 6-2-6m50-45 6-3-6-2"/>
+          </g>
+          <path fill="currentColor" d="M13 13q10 5 12 12-7-2-12-12M18 10q11 3 16-3-5 2-16 3M10 18q3 11-3 16 2-5 3-16m16 3 2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+          <circle cx="8" cy="8" r="2" fill="currentColor"/>
+        </symbol>
+      </defs>
+    </svg>
+    <div id="loader" class="loader" hidden="" role="status" aria-label="サイトを読み込んでいます">
+      <div class="loader-smoke smoke-a" aria-hidden="true"></div>
+      <div class="loader-smoke smoke-b" aria-hidden="true"></div>
+      <div class="loader-seal" aria-hidden="true">
+        <canvas class="loader-water"></canvas>
+        <span class="seal-ring"></span><svg class="seal-dagger" viewBox="0 0 48 70" aria-hidden="true" focusable="false"><use href="#insignia"/></svg><span class="seal-star">✦</span>
+      </div>
+      <p>Chained by Fate</p>
+      <span class="loader-sub">THE CELESTIA IMPERIAL ARCHIVE</span><span class="loader-line"><i></i></span>
+    </div>
+    <a class="skip-link" href="#story">本文へ移動</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="petal-field" aria-hidden="true"></div>
+    <div class="page-frame" aria-hidden="true"><i class="frame-corner corner-tl"><svg viewBox="0 0 60 60" aria-hidden="true" focusable="false"><use href="#gilt-corner"/></svg></i><i class="frame-corner corner-tr"><svg viewBox="0 0 60 60" aria-hidden="true" focusable="false"><use href="#gilt-corner"/></svg></i><i class="frame-corner corner-bl"><svg viewBox="0 0 60 60" aria-hidden="true" focusable="false"><use href="#gilt-corner"/></svg></i><i class="frame-corner corner-br"><svg viewBox="0 0 60 60" aria-hidden="true" focusable="false"><use href="#gilt-corner"/></svg></i></div>
+    <header id="site-header" class="site-header">
+      <a class="brand" href="#top" aria-label="カイエティ トップへ"><span class="brand-seal">K<span>×</span>E</span><span class="brand-copy"><b>Chained by Fate</b><small>Celestia Imperial Archive</small></span></a>
+      <nav class="desktop-navigation" aria-label="メインナビゲーション"><a data-section="story" href="#story"><small>01</small>Story</a><a data-section="world" href="#world"><small>02</small>World</a><a data-section="faith" href="#faith"><small>03</small>Faith</a><a data-section="terms" href="#terms"><small>04</small>Lexicon</a><a data-section="characters" href="#characters"><small>05</small>Character</a><a data-section="bond" href="#bond"><small>06</small>Bond</a><a data-section="chronology" href="#chronology"><small>07</small>Chronology</a></nav>
+      <button id="menu-button" class="menu-button" hidden="" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><small>Menu</small></button>
+    </header>
+    <aside id="mobile-menu" class="mobile-menu" aria-label="モバイルメニュー" aria-hidden="true" inert>
+      <div class="mobile-menu-smoke" aria-hidden="true"></div>
+      <div class="mobile-menu-head"><span>Navigation</span><small>SEVEN RECORDS OF FATE</small></div>
+      <nav aria-label="モバイルナビゲーション"><a href="#story" tabindex="-1"><span>01</span><b>Story</b><small>物語</small></a><a href="#world" tabindex="-1"><span>02</span><b>World</b><small>世界観</small></a><a href="#faith" tabindex="-1"><span>03</span><b>Faith</b><small>宗教観</small></a><a href="#terms" tabindex="-1"><span>04</span><b>Lexicon</b><small>用語</small></a><a href="#characters" tabindex="-1"><span>05</span><b>Character</b><small>人物</small></a><a href="#bond" tabindex="-1"><span>06</span><b>Bond</b><small>関係性</small></a><a href="#chronology" tabindex="-1"><span>07</span><b>Chronology</b><small>時系列</small></a></nav>
+      <p class="mobile-menu-quote">Love is the most sacred rebellion.</p>
+    </aside>
+    <main>
+      <!-- TOP / トップ -->
+      <section class="hero" id="top">
+        <div class="hero-image" aria-hidden="true"><img width="1800" height="2546" src="assets/images/hero.webp" alt="" fetchpriority="high"></div>
+        <div class="hero-veil" aria-hidden="true"></div>
+        <div class="hero-noise" aria-hidden="true"></div>
+        <div class="hero-smoke smoke-one" aria-hidden="true"></div>
+        <div class="hero-smoke smoke-two" aria-hidden="true"></div>
+        <div class="hero-side-note" aria-hidden="true"><span>Celestia</span><i></i><span>Divine Punishment</span></div>
+        <div class="hero-content">
+          <p class="hero-eyebrow"><span>✦</span><span class="pledge"><span>My life belongs to the empire.</span> <span>My heart belongs to you.</span></span><span>✦</span></p>
+          <div class="hero-crest" aria-hidden="true"><span class="crest-orbit orbit-one"></span><span class="crest-orbit orbit-two"></span><svg class="crest-dagger" viewBox="0 0 48 70" aria-hidden="true" focusable="false"><use href="#insignia"/></svg></div>
+          <h1>Chained by Fate</h1>
+          <p class="hero-title-jp"><span>前世で俺を殺した男を、</span><span>今度は俺が守る。</span></p>
+          <div class="hero-divider" aria-hidden="true"><svg class="filigree" viewBox="0 0 108 21" aria-hidden="true" focusable="false"><use href="#filigree"/></svg><svg class="rose-mark" viewBox="0 0 60 56" aria-hidden="true" focusable="false"><use href="#rose-bloom"/></svg><svg class="filigree" viewBox="0 0 108 21" aria-hidden="true" focusable="false"><use href="#filigree"/></svg></div>
+          <p class="hero-lead">神罰を背負う皇太子と護衛騎士が<br>前世の因縁を越えて互いを選ぶ物語。</p>
+          <a class="hero-button" href="#story"><span>Enter the archive</span><i>↓</i></a>
+        </div>
+        <div class="hero-rose" aria-hidden="true">
+          <svg viewBox="0 0 75 120" focusable="false">
+            <g stroke="currentColor" stroke-width="1.1" fill="none" stroke-linecap="round">
+              <path d="M35 48q5 13 1 36t4 34M37 78q-3-10-18-10M35 95q6-13 22-16"/>
+              <path d="M31 71Q13 76 6 57c10 6 21-1 25 14ZM40 88c3-19 18-10 27-20-3 12-11 19-27 20Z"/>
+              <path d="M38 66l6-7-6 3M35 102l-4-6 4 2"/>
+            </g>
+            <use href="#rose-bloom" x="6" width="59" height="55"/>
+          </svg>
+        </div>
+        <a class="scroll-indicator" href="#story" aria-label="物語へスクロール"><span>Scroll</span><i></i></a>
+      </section>
+      <!-- STORY / 物語 -->
+      <section class="story-section section-dark" id="story">
+        <div class="section-shell story-grid">
+          <div class="story-visual reveal">
+            <div class="ornate-picture"><img width="913" height="1536" src="assets/images/story-liber-ignis.jpeg" alt="水辺で身を寄せ合うリベルとイグニス" loading="lazy" decoding="async"><span class="picture-glass" aria-hidden="true"></span><i class="picture-corner pc-one" aria-hidden="true"><svg viewBox="0 0 60 60" aria-hidden="true" focusable="false"><use href="#gilt-corner"/></svg></i><i class="picture-corner pc-two" aria-hidden="true"><svg viewBox="0 0 60 60" aria-hidden="true" focusable="false"><use href="#gilt-corner"/></svg></i><i class="picture-corner pc-three" aria-hidden="true"><svg viewBox="0 0 60 60" aria-hidden="true" focusable="false"><use href="#gilt-corner"/></svg></i><i class="picture-corner pc-four" aria-hidden="true"><svg viewBox="0 0 60 60" aria-hidden="true" focusable="false"><use href="#gilt-corner"/></svg></i></div>
+            <p><span>Archive 00</span> The beginning before their names</p>
+          </div>
+          <div class="story-copy reveal">
+            <div class="section-label">
+              <span>01</span>
+              <p>Story <small>前世の物語</small></p>
+            </div>
+            <p class="section-eyebrow">Prologue — Liber &amp; Ignis</p>
+            <h2>救済は<br>ひとつの罪から始まった</h2>
+            <p class="dropcap">神々がまだ人の身近にいた頃のこと。上級淫魔<span class="keep">リベル</span>にとって、誰かを誘惑するのは退屈なほど簡単だった。耳元で甘く囁いて微笑めば人間も悪魔もたやすく彼に身を委ねた。相手が息絶えるまで生命力を吸い取っても、胸に残るのはいつも同じ<span class="keep">空しさだった。</span></p>
+            <p>そんな彼の誘いを初めて断ったのが火の上級精霊<span class="keep">イグニス</span>だった。燃えるような赤い髪と鋭い眼差しを持つ彼は、精霊界の奥深くで誰とも交わらずに<span class="keep">暮らしていた。</span></p>
+            <p><span class="keep">リベル</span>は何度追い返されても<span class="keep">イグニス</span>のもとへ通った。軽口を叩いては彼をからかい、時には互いに手加減を忘れるほどの喧嘩もした。ある夜、傷だらけの顔を突き合わせた<span class="keep">リベル</span>はようやく気づいた。自分はもうとっくに<span class="keep">イグニス</span>を<span class="keep">愛していたのだ。</span></p>
+            <blockquote><span aria-hidden="true">“</span><span class="phrase">死にたくねぇよ。</span><span class="phrase">リベルと、ずっと一緒にいたい。</span><small>— Ignis</small></blockquote>
+            <p>魔族と精霊が愛し合うことは禁じられていた。処刑の場で<span class="keep">リベル</span>は自らの手で<span class="keep">イグニス</span>を消滅させ、神罰のすべてを引き受けた。だが二人の魂は消滅を拒んだ。<span class="keep">〈再誕の律〉</span>を経て生まれ変わった二人はやがて護衛騎士<span class="keep">カイロス</span>・<span class="keep">ヴェルハイト</span>と皇太子<span class="keep">エステバン</span>・<span class="keep">セレスティア</span><span class="keep">として再会する。</span></p>
+          </div>
+        </div>
+        <div class="section-bridge" aria-hidden="true"><span>✦</span></div>
+      </section>
+      <!-- WORLD / 世界観 -->
+      <section class="world-section section-ivory" id="world">
+        <div class="world-watermark" aria-hidden="true">CELESTIA</div>
+        <div class="section-shell">
+          <div class="world-heading reveal">
+            <div class="section-label dark-label">
+              <span>02</span>
+              <p>World <small>世界観</small></p>
+            </div>
+            <p class="section-eyebrow">The Celestia Empire</p>
+            <h2>祈りから生まれた力と<br>繁栄の陰に忍び寄る終焉</h2>
+          </div>
+          <div class="world-layout">
+            <div class="world-copy reveal">
+              <p class="dropcap">今の<span class="keep">セレスティア帝国</span>がある場所にはかつて荒野が広がっていた。人々は何代にもわたって土地を耕し、幾度もの戦いを経て<span class="keep">この国を築いた。</span></p>
+              <p>建国よりもはるか昔から悪魔は人間界へ繰り返し攻め込んできた。身を守る術を持たない人々にできるのは光冠神<span class="keep">ルミナリエ</span>に<span class="keep">祈ることだけだった。</span></p>
+              <p>やがて人々の祈りに精霊が応えた。加護を受けた者の身に宿る力を人々は<span class="keep">〈聖力〉</span>と呼び、神の意志が地上に届いた<span class="keep">証として崇めた。</span></p>
+              <p>悪魔の脅威が遠のいて数百年。帝国は豊かな実りに恵まれ、夜も街路の灯が絶えないほどに栄えた。だが一つの禁忌をきっかけに封じられていた因果の輪が<span class="keep">再び動き出す。</span></p>
+            </div>
+            <div class="population-panel reveal" role="group" aria-label="セレスティア帝国の能力人口比">
+              <div class="population-seal" aria-hidden="true"><span>✦</span><i></i></div>
+              <p class="panel-caption">Distribution of power</p>
+              <div class="population-row">
+                <span class="population-number">70<small>%</small></span>
+                <div><b>無能力者</b><small>Ordinary mortals</small></div>
+                <i class="amount-70"></i>
+              </div>
+              <div class="population-row">
+                <span class="population-number">20<small>%</small></span>
+                <div><b>聖力保持者</b><small>Bearers of sacred power</small></div>
+                <i class="amount-20"></i>
+              </div>
+              <div class="population-row">
+                <span class="population-number">10<small>%</small></span>
+                <div><b>魔力保持者</b><small>Bearers of demonic power</small></div>
+                <i class="amount-10"></i>
+              </div>
+            </div>
+          </div>
+          <blockquote class="world-quote reveal"><span aria-hidden="true">“</span><span class="phrase">夜明け前の薄明かりの中では</span><br><span class="phrase">光と闇を分ける境も、</span><span class="phrase">善悪を分ける境も見えなくなる。</span></blockquote>
+        </div>
+      </section>
+      <!-- FAITH / 宗教観 -->
+      <section class="faith-section section-blue" id="faith">
+        <div class="faith-smoke faith-smoke-one" aria-hidden="true"></div>
+        <div class="faith-smoke faith-smoke-two" aria-hidden="true"></div>
+        <div class="section-shell">
+          <div class="faith-heading reveal">
+            <div class="section-label">
+              <span>03</span>
+              <p>Faith <small>宗教観</small></p>
+            </div>
+            <p class="section-eyebrow">Doctrine of two gods</p>
+            <h2>二柱の神と<br>魂を巡る律</h2>
+            <p>帝国の人々が信仰するのは光冠神<span class="keep">ルミナリエ</span>と無明神<span class="keep">アウァールス</span>の二柱だ。かつて同じ理想のもとに世界を創った二柱は、魂の在り方を巡ってやがて<span class="keep">袂を分かった。</span></p>
+          </div>
+          <div class="deity-pair reveal">
+            <article class="deity-card deity-light">
+              <div class="deity-sigil sigil-luminaria" aria-hidden="true"><i class="sigil-ring sigil-ring-outer"></i><i class="sigil-ring sigil-ring-inner"></i><span class="sigil-crown">♛</span><b class="sigil-core">✺</b><small class="sigil-runes">✦ · ✧ · ✦</small></div>
+              <p class="deity-latin">Luminaria</p>
+              <h3>光冠神 ルミナリエ</h3>
+              <p>秩序と再生を説く光の神。精霊と聖力を世にもたらした。穢れた魂を清めて再び<span class="keep">輪廻へと導く。</span></p>
+              <small>ORDER ／ REBIRTH ／ LIGHT</small>
+            </article>
+            <div class="deity-divider" aria-hidden="true"><span>Divided<br>doctrine</span><i></i><b>×</b></div>
+            <article class="deity-card deity-dark">
+              <div class="deity-sigil sigil-awarus" aria-hidden="true"><i class="sigil-ring sigil-ring-outer"></i><i class="sigil-ring sigil-ring-inner"></i><span class="sigil-crown">✧</span><b class="sigil-core">◑</b><small class="sigil-runes">☽ · ◇ · ☾</small></div>
+              <p class="deity-latin">Awarus</p>
+              <h3>無明神 アウァールス</h3>
+              <p>自由と虚無を司る闇の神。悪魔と魔力の源でもある。あらかじめ定められた秩序を拒み、魂に自らの道を<span class="keep">選ぶよう求める。</span></p>
+              <small>FREEDOM ／ VOID ／ SHADOW</small>
+            </article>
+          </div>
+          <div class="rebirth-panel reveal">
+            <div class="rebirth-mark" aria-hidden="true"><span>∞</span><i class="ring-a"></i><i class="ring-b"></i></div>
+            <div>
+              <p class="section-eyebrow">Lex Renascendi</p>
+              <h3><span class="phrase">〈再誕の律〉と</span><span class="phrase">〈忘却の恩寵〉</span></h3>
+              <p>神々の意志によって魂が再び形を得ることを神学では<span class="keep">〈再誕の律〉</span>と呼ぶ。新たな生を救いと受け取る者もいれば、過去の罪を再び問われる呪いと<span class="keep">受け取る者もいる。</span></p>
+              <p>人々は同じ現象を<span class="keep">〈忘却の恩寵〉</span>と呼ぶ。前世の罪も記憶も忘れて一から人生を歩めるのは神の赦しを得た証だと<span class="keep">信じている。</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- LEXICON / 用語 -->
+      <section class="terms-section section-dark" id="terms">
+        <div class="section-shell">
+          <div class="terms-heading reveal">
+            <div class="section-label">
+              <span>04</span>
+              <p>Lexicon <small>用語</small></p>
+            </div>
+            <p class="section-eyebrow">Records of power and beings</p>
+            <h2>力と存在の記録</h2>
+            <p><span class="phrase">心が穏やかなほど聖力は強まり、</span><span class="phrase">感情が激しく揺れるほど魔力は増す。</span></p>
+          </div>
+          <div class="lexicon-layout">
+            <div class="lexicon-tabs reveal" hidden="" role="tablist" aria-label="用語の分類"><button type="button" role="tab" id="glossary-tab-holy" aria-controls="glossary-holy" data-tab-target="glossary-holy" aria-selected="true" tabindex="0" class="is-active"><span>01</span><b>聖力</b><small>Vis Sacra</small></button><button type="button" role="tab" id="glossary-tab-magic" aria-controls="glossary-magic" data-tab-target="glossary-magic" aria-selected="false" tabindex="-1" class=""><span>02</span><b>魔力</b><small>Vis Malefica</small></button><button type="button" role="tab" id="glossary-tab-beings" aria-controls="glossary-beings" data-tab-target="glossary-beings" aria-selected="false" tabindex="-1" class=""><span>03</span><b>存在</b><small>Entia</small></button></div>
+            <div id="glossary-holy" class="lexicon-panel reveal" role="tabpanel" tabindex="0" aria-labelledby="glossary-tab-holy">
+              <div class="lexicon-panel-head">
+                <p>Vis Sacra</p>
+                <h3>聖力</h3>
+                <span>光冠神の祝福を受けた者に宿る<span class="keep">秩序と再生の力。</span></span>
+              </div>
+              <div class="lexicon-entries">
+                <article class="lexicon-entry">
+                  <span>01</span>
+                  <div>
+                    <h4>聖力保持者</h4>
+                    <p>帝国の人口の<span class="keep">20％</span>を占める。信仰を通じて精霊の加護を受けた者に宿る力であり、人々はそこに神の意志を<span class="keep">見いだす。</span></p>
+                  </div>
+                </article>
+                <article class="lexicon-entry">
+                  <span>02</span>
+                  <div>
+                    <h4>浄化</h4>
+                    <p>穢れや呪いを解き、暴走した魔力を鎮める。力そのものは消えずに<span class="keep">本来の状態に戻る。</span></p>
+                  </div>
+                </article>
+                <article class="lexicon-entry">
+                  <span>03</span>
+                  <div>
+                    <h4>結界</h4>
+                    <p>守りたい人や場所の周囲に境を引く。その内と外を隔てるのは「ここから先は通れない」という<span class="keep">理そのものだ。</span></p>
+                  </div>
+                </article>
+                <article class="lexicon-entry">
+                  <span>04</span>
+                  <div>
+                    <h4>治癒</h4>
+                    <p>肉体の傷も魂の損耗も癒やす。治癒を受ける本人に生きたいという意志がなければ<span class="keep">効き目は弱まる。</span></p>
+                  </div>
+                </article>
+                <article class="lexicon-entry">
+                  <span>05</span>
+                  <div>
+                    <h4>性質</h4>
+                    <p>心が安定しているほど強い力を発揮する。ただし使いすぎると寿命を縮める<span class="keep">おそれがある。</span></p>
+                  </div>
+                </article>
+              </div>
+            </div>
+            <div id="glossary-magic" class="lexicon-panel reveal" role="tabpanel" tabindex="0" aria-labelledby="glossary-tab-magic">
+              <div class="lexicon-panel-head">
+                <p>Vis Malefica</p>
+                <h3>魔力</h3>
+                <span>悪魔と同じ性質を持つ異能。使い手の感情に<span class="keep">呼応する。</span></span>
+              </div>
+              <div class="lexicon-entries">
+                <article class="lexicon-entry">
+                  <span>01</span>
+                  <div>
+                    <h4>魔力保持者</h4>
+                    <p>帝国の人口の<span class="keep">10％</span>を占める。悪魔と同じ力を操ることから人々に恐れられ、奴隷や実験体にされる者も<span class="keep">少なくない。</span></p>
+                  </div>
+                </article>
+                <article class="lexicon-entry">
+                  <span>02</span>
+                  <div>
+                    <h4>攻撃</h4>
+                    <p>魔力で相手の身体を直接傷つける。こうして負った傷は通常の傷よりも<span class="keep">治りにくい。</span></p>
+                  </div>
+                </article>
+                <article class="lexicon-entry">
+                  <span>03</span>
+                  <div>
+                    <h4>吸収</h4>
+                    <p>他者の魔力や生命力を奪う。無意識のうちに発動することもあり、抑えるには強い<span class="keep">精神力が要る。</span></p>
+                  </div>
+                </article>
+                <article class="lexicon-entry">
+                  <span>04</span>
+                  <div>
+                    <h4>幻惑</h4>
+                    <p>五感や記憶に干渉する。相手がすでに抱いている恐怖や快感を増幅させることに<span class="keep">長けている。</span></p>
+                  </div>
+                </article>
+                <article class="lexicon-entry">
+                  <span>05</span>
+                  <div>
+                    <h4>性質</h4>
+                    <p>怒りや恐怖はもちろん、愛情や執着も魔力の源になる。感情が激しくなるほど<span class="keep">魔力量は増す。</span></p>
+                  </div>
+                </article>
+              </div>
+            </div>
+            <div id="glossary-beings" class="lexicon-panel reveal" role="tabpanel" tabindex="0" aria-labelledby="glossary-tab-beings">
+              <div class="lexicon-panel-head">
+                <p>Entia</p>
+                <h3>存在</h3>
+                <span>光冠神から生まれた精霊と無明神から<span class="keep">生まれた悪魔。</span></span>
+              </div>
+              <div class="lexicon-entries">
+                <article class="lexicon-entry">
+                  <span>01</span>
+                  <div>
+                    <h4>精霊</h4>
+                    <p>光冠神の善意から生まれた存在。火・水・光・闇などの属性を持つ。召喚者と<span class="keep">〈無垢の誓約〉</span>を交わして<span class="keep">力を貸す。</span></p>
+                  </div>
+                </article>
+                <article class="lexicon-entry">
+                  <span>02</span>
+                  <div>
+                    <h4>精霊の階級</h4>
+                    <p>下級・中級・上級・精霊王の4階級がある。儀式に現れるのは召喚者の聖力や魔力に見合う<span class="keep">階級の精霊だ。</span></p>
+                  </div>
+                </article>
+                <article class="lexicon-entry">
+                  <span>03</span>
+                  <div>
+                    <h4>悪魔</h4>
+                    <p>無明神の悪意から生まれた存在。魔物・中級・上級・魔王に分かれ、階級によって<span class="keep">知性も異なる。</span></p>
+                  </div>
+                </article>
+                <article class="lexicon-entry">
+                  <span>04</span>
+                  <div>
+                    <h4>再転生</h4>
+                    <p>聖力や魔力を持つ者に倒された悪魔は一度消滅する。数百年を経て新たな肉体に生まれ変わる<span class="keep">ことがある。</span></p>
+                  </div>
+                </article>
+                <article class="lexicon-entry">
+                  <span>05</span>
+                  <div>
+                    <h4>無垢の誓約</h4>
+                    <p>「光の理に生きる精霊たちよ。私に力を貸して共に歩んでくれ」<br>召喚者のこの祈りに精霊が応えると<span class="keep">誓約が成立する。</span></p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+          <p class="terms-note reveal">聖力と魔力を同時に持つことはできない。どちらかの力を持つ者の多くは神殿や修道院、<span class="keep">皇宮騎士団</span>に<span class="keep">所属する。</span></p>
+        </div>
+      </section>
+      <!-- CHARACTER / 人物 -->
+      <section class="characters-section section-ivory" id="characters">
+        <div class="character-watermark" aria-hidden="true">DRAMATIS PERSONAE</div>
+        <div class="section-shell">
+          <div class="characters-heading reveal">
+            <div class="section-label dark-label">
+              <span>05</span>
+              <p>Character <small>人物紹介</small></p>
+            </div>
+            <p class="section-eyebrow">The two who choose each other</p>
+            <h2>救うことと愛すること<br>その境界に立つ二人</h2>
+          </div>
+          <div class="character-tabs reveal" hidden="" role="tablist" aria-label="人物紹介の切り替え">
+            <button id="character-tab-kairos" type="button" role="tab" aria-controls="character-kairos" data-character-target="character-kairos" aria-selected="true" tabindex="0" class="is-active"><span class="character-tab-index">01</span><span class="character-tab-symbol" aria-hidden="true"><svg viewBox="0 0 48 70" aria-hidden="true" focusable="false"><use href="#insignia"/></svg></span><span class="character-tab-copy"><b>Kairos Velheit</b><small><span>カイロス・</span><span>ヴェルハイト</span></small></span></button>
+            <button id="character-tab-esteban" type="button" role="tab" aria-controls="character-esteban" data-character-target="character-esteban" aria-selected="false" tabindex="-1" class=""><span class="character-tab-index">02</span><span class="character-tab-symbol" aria-hidden="true"><svg viewBox="0 0 60 56" aria-hidden="true" focusable="false"><use href="#rose-bloom"/></svg></span><span class="character-tab-copy"><b>Esteban Celestia</b><small><span>エステバン・</span><span>セレスティア</span></small></span></button>
+            <button id="character-tab-aizea" type="button" role="tab" aria-controls="character-aizea" data-character-target="character-aizea" aria-selected="false" tabindex="-1" class=""><span class="character-tab-index">03</span><span class="character-tab-symbol" aria-hidden="true"><svg viewBox="0 0 58 62" aria-hidden="true" focusable="false"><use href="#water-glass"/></svg></span><span class="character-tab-copy"><b>Aizea</b><small><span>水の精霊王</span> <span>アイゼア</span></small></span></button>
+          </div>
+          <div id="character-kairos" class="character-stage" role="tabpanel" tabindex="0" aria-labelledby="character-tab-kairos">
+            <article class="character-profile profile-kairos">
+              <div class="character-art">
+                <div class="character-arch" aria-hidden="true"><span>✦</span><i></i><b>01</b></div>
+                <img width="1199" height="2600" src="assets/images/kairos-standing.webp" alt="黒い騎士服を纏うカイロス・ヴェルハイトの立ち絵" loading="lazy" decoding="async">
+                <p aria-hidden="true">THE IMPERIAL DAGGER</p>
+              </div>
+              <div class="character-copy">
+                <p class="character-number">Character — 01</p>
+                <p class="character-role">Crown Prince's Guard Captain</p>
+                <h3>Kairos Velheit</h3>
+                <p class="character-jp">カイロス・ヴェルハイト</p>
+                <dl class="character-stats">
+                  <div><dt>Age ／ 第三章</dt><dd>22歳</dd></div>
+                  <div><dt>Height</dt><dd>178 cm</dd></div>
+                  <div><dt>Birthday</dt><dd>10月16日</dd></div>
+                </dl>
+                <p class="character-catch"><span class="phrase">愛されることを恐れる</span><span class="phrase">帝国随一の魔力保持者</span></p>
+                <p>皇太子直属の護衛隊を率いる。帝国の辺境州でごく普通の家に生まれた。右眼が悪魔の証とされる紫色だったため、幼い頃から両親に疎まれ<span class="keep">伯爵家へ売られた。</span></p>
+                <p>伯爵家での身分は従者だった。屋敷では彼の心を折って従わせようと日常的に虐待が繰り返された。<span class="keep">14歳</span>のある夜に地下牢を抜け出し、裏社会へ身を投じる。やがて盗賊団の首領となり、近接戦闘と魔力の扱いに<span class="keep">磨きをかけた。</span></p>
+                <p>血筋や肩書きで人の上下を決められるのが何よりも嫌いだ。わざと人を怒らせて遠ざけるのは自分が傷つくのが怖いから。<span class="keep">エステバン</span>にだけは憎まれ口を叩きながらも忠誠を尽くし、自分でも気づかぬほどに<span class="keep">彼を頼っている。</span></p>
+                <dl class="character-details">
+                  <div>
+                    <dt>Ability</dt>
+                    <dd>魔力属性／攻撃・吸収</dd>
+                  </div>
+                  <div>
+                    <dt>Position</dt>
+                    <dd>皇太子直属護衛隊 隊長</dd>
+                  </div>
+                  <div>
+                    <dt>Motif</dt>
+                    <dd class="motif-list"><svg class="motif" viewBox="0 0 48 70" aria-hidden="true" focusable="false"><use href="#insignia"/></svg><span>野良猫<i>／</i></span><span>首輪<i>／</i></span><span>短剣</span></dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+          </div>
+          <div id="character-esteban" class="character-stage" role="tabpanel" tabindex="0" aria-labelledby="character-tab-esteban">
+            <article class="character-profile profile-esteban">
+              <div class="character-art">
+                <div class="character-arch" aria-hidden="true"><span>✦</span><i></i><b>02</b></div>
+                <img width="1199" height="2600" src="assets/images/esteban-standing.webp" alt="白と青の皇太子礼装を纏うエステバン・セレスティアの立ち絵" loading="lazy" decoding="async">
+                <p aria-hidden="true">THE SACRED MIRROR</p>
+              </div>
+              <div class="character-copy">
+                <p class="character-number">Character — 02</p>
+                <p class="character-role">Crown Prince of Celestia</p>
+                <h3>Esteban Celestia</h3>
+                <p class="character-jp">エステバン・セレスティア</p>
+                <dl class="character-stats">
+                  <div><dt>Age ／ 第三章</dt><dd>26歳</dd></div>
+                  <div><dt>Height</dt><dd>183 cm</dd></div>
+                  <div><dt>Birthday</dt><dd>8月5日</dd></div>
+                </dl>
+                <p class="character-catch"><span class="phrase">神の祝福と神罰を</span><span class="phrase">その身に受けた皇太子</span></p>
+                <p><span class="keep">セレスティア帝国</span>の皇太子。実子のいない皇帝に後継ぎとして迎えられた養子である。<span class="keep">9歳</span>で<span class="keep">水の精霊王</span><span class="keep">アイゼア</span>と<span class="keep">〈無垢の誓約〉</span>を交わした。誓約の証に瞳が青く染まって以来、民は彼を<span class="keep">「神に祝福された皇子」</span>として<span class="keep">慕っている。</span></p>
+                <p>物腰は柔らかく誰に対しても穏やかに接する。民と国のためなら冷徹な決断を下すこともためらわない。民は彼を理想の為政者と讃えるが、<span class="keep">エステバン</span>自身はその評価に見合う人間だとは<span class="keep">思っていない。</span></p>
+                <p>左手の甲に刻まれた聖印は<span class="keep">ルミナリエ</span>の加護であり、前世で受けた神罰の痕ともいわれる。自分は罪を償うために生まれたのだから幸せを望む資格はない。そう信じている彼は<span class="keep">カイロス</span>を心から愛していても、二人の将来については<span class="keep">語ろうとしない。</span></p>
+                <dl class="character-details">
+                  <div>
+                    <dt>Ability</dt>
+                    <dd>聖力属性／治癒・結界・水系精霊術</dd>
+                  </div>
+                  <div>
+                    <dt>Position</dt>
+                    <dd>セレスティア帝国 皇太子</dd>
+                  </div>
+                  <div>
+                    <dt>Motif</dt>
+                    <dd class="motif-list"><svg class="motif" viewBox="0 0 60 56" aria-hidden="true" focusable="false"><use href="#rose-bloom"/></svg><span>ラブラドールレトリバー<i>／</i></span><span>青バラ<i>／</i></span><span>神罰</span></dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+          </div>
+          <div id="character-aizea" class="character-stage" role="tabpanel" tabindex="0" aria-labelledby="character-tab-aizea">
+            <article class="character-profile profile-aizea">
+              <div class="character-art character-symbol-art">
+                <div class="character-arch" aria-hidden="true"><span>✦</span><i></i><b>03</b></div>
+                <div class="water-portrait">
+                  <div class="portrait-window">
+                    <img width="260" height="463" src="assets/images/aizea-20.jpg" alt="水色の髪を広げ、光輪を背にした水の精霊王アイゼア" loading="lazy" decoding="async">
+                    <span class="water-lustre" aria-hidden="true"></span>
+                  </div>
+                  <div class="portrait-pendant" aria-hidden="true">
+                    <svg class="filigree" viewBox="0 0 108 21"><use href="#filigree"/></svg>
+                    <svg class="mirror-mark" viewBox="0 0 58 62"><use href="#water-glass"/></svg>
+                    <svg class="filigree" viewBox="0 0 108 21"><use href="#filigree"/></svg>
+                  </div>
+                  <small aria-hidden="true">AQUA · REX · SPECULUM</small>
+                </div>
+                <p aria-hidden="true">THE SOVEREIGN OF WATER</p>
+              </div>
+              <div class="character-copy">
+                <p class="character-number">Character — 03</p>
+                <p class="character-role">Sovereign of the Water Spirits</p>
+                <h3>Aizea</h3>
+                <p class="character-jp">水の精霊王 アイゼア</p>
+                <dl class="character-stats character-stats-aizea">
+                  <div><dt>Rank</dt><dd>精霊王</dd></div>
+                  <div><dt>Element</dt><dd>水</dd></div>
+                  <div><dt>Vow</dt><dd>無垢の誓約</dd></div>
+                </dl>
+                <p class="character-catch"><span class="phrase">水鏡の向こうから</span><span class="phrase">二人の運命を見届ける精霊王</span></p>
+                <p>光冠神の善意から生まれた<span class="keep">水の精霊王</span>。<span class="keep">9歳</span>の<span class="keep">エステバン</span>の祈りに応えて<span class="keep">〈無垢の誓約〉</span>を交わした。契約の力で大規模な防衛術式を支え、<span class="keep">皇太子を守護する。</span></p>
+                <p>水鏡を通して神々の律と魂の巡りを見届けてきた。<span class="keep">エステバン</span>の命を蝕むものが本当に聖印なのかと誰よりも早く疑い、無明神の呪いに<span class="keep">思い至る。</span></p>
+                <dl class="character-details">
+                  <div>
+                    <dt>Authority</dt>
+                    <dd>水系精霊術／広域防衛・観測</dd>
+                  </div>
+                  <div>
+                    <dt>Contractor</dt>
+                    <dd>エステバン・セレスティア</dd>
+                  </div>
+                  <div>
+                    <dt>Motif</dt>
+                    <dd class="motif-list"><svg class="motif" viewBox="0 0 58 62" aria-hidden="true" focusable="false"><use href="#water-glass"/></svg><span>ホワイトタイガー<i>／</i></span><span>煙管<i>／</i></span><span>水鏡</span></dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <!-- BOND / 関係性 -->
+      <section class="bond-section section-blue" id="bond">
+        <div class="bond-ripples" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="section-shell">
+          <div class="bond-heading reveal">
+            <div class="section-label">
+              <span>06</span>
+              <p>Bond <small>関係性</small></p>
+            </div>
+            <p class="section-eyebrow">The secret between sword and crown</p>
+            <h2>依存と執着の奥にある<br>ただ隣にいたいという願い</h2>
+          </div>
+          <div class="bond-layout">
+            <div class="bond-perspectives reveal">
+              <article>
+                <p>Kairos → Esteban</p>
+                <span class="bond-symbol">†</span>
+                <h3>見捨てられる恐怖</h3>
+                <p><span class="keep">エステバン</span>がいつか自分を見捨てるのではないか。そう思うたびに<span class="keep">カイロス</span>はわざと彼を試す。どんなに優しい言葉をもらっても、彼の手が自分に触れるまでは<span class="keep">安心できない。</span></p>
+              </article>
+              <article>
+                <p>Esteban → Kairos</p>
+                <span class="bond-symbol">≋</span>
+                <h3>期限付きの贖罪</h3>
+                <p><span class="keep">エステバン</span>は自分の死期を知っている。<span class="keep">カイロス</span>と過ごせる残りの時間で前世の罪を償うつもりだ。彼を愛しているからこそ、いずれは別の誰かと幸せになってほしいと<span class="keep">本気で願っている。</span></p>
+              </article>
+            </div>
+            <div class="water-mirror reveal">
+              <div class="mirror-orbit orbit-a" aria-hidden="true"></div>
+              <div class="mirror-orbit orbit-b" aria-hidden="true"></div>
+              <div class="mirror-frame"><img width="1600" height="1369" src="assets/images/bond.webp" alt="互いの顔へ手を添え、見つめ合うエステバンとカイロス" loading="lazy" decoding="async"><span class="mirror-shine" aria-hidden="true"></span></div>
+              <p>Water remembers what the soul forgets.</p>
+            </div>
+          </div>
+          <div class="bond-summary reveal">
+            <span class="bond-summary-mark" aria-hidden="true">×</span>
+            <p>皇太子とその護衛隊長。二人が恋人同士であることは<span class="keep">カイロス</span>の意向で伏せられている。人目を離れて互いに触れ合うひとときに、二人はようやく<span class="keep">息をつける。</span></p>
+            <p><span class="keep">カイロス</span>が望むのはこの先も<span class="keep">エステバン</span>の隣にいること。けれど<span class="keep">エステバン</span>が思い描くのは自分がいなくなった後の<span class="keep">カイロス</span>の幸せだ。二人が同じ未来を望む日は<span class="keep">来るのだろうか。</span></p>
+          </div>
+        </div>
+      </section>
+      <!-- CHRONOLOGY / 時系列 -->
+      <section class="chronology-section section-ivory" id="chronology">
+        <div class="chronology-watermark" aria-hidden="true">CHRONOLOGY</div>
+        <div class="section-shell">
+          <div class="chronology-heading reveal">
+            <div class="section-label dark-label">
+              <span>07</span>
+              <p>Chronology <small>時系列</small></p>
+            </div>
+            <p class="section-eyebrow">Main story / after story / if</p>
+            <h2>選び直すまでの記録</h2>
+            <p><span class="phrase">盗賊団の首領だった</span><span class="phrase">カイロスが</span><span class="phrase">皇宮騎士団に入った日から、</span><span class="phrase">二人が再び互いを選ぶまで。</span></p>
+          </div>
+          <figure class="chronology-visual reveal">
+            <div class="ornate-picture chronology-picture"><img width="1536" height="1069" src="assets/images/chronology-kairos-esteban.jpeg" alt="皇宮で短剣を構え、エステバンを守るカイロス" loading="lazy" decoding="async"><span class="picture-glass" aria-hidden="true"></span><i class="picture-corner pc-one" aria-hidden="true"><svg viewBox="0 0 60 60" aria-hidden="true" focusable="false"><use href="#gilt-corner"/></svg></i><i class="picture-corner pc-two" aria-hidden="true"><svg viewBox="0 0 60 60" aria-hidden="true" focusable="false"><use href="#gilt-corner"/></svg></i><i class="picture-corner pc-three" aria-hidden="true"><svg viewBox="0 0 60 60" aria-hidden="true" focusable="false"><use href="#gilt-corner"/></svg></i><i class="picture-corner pc-four" aria-hidden="true"><svg viewBox="0 0 60 60" aria-hidden="true" focusable="false"><use href="#gilt-corner"/></svg></i></div>
+            <div class="chronology-ornament" aria-hidden="true"><span>✦</span></div>
+          </figure>
+          <div class="timeline">
+            <span class="timeline-line" aria-hidden="true"></span>
+            <article class="timeline-item reveal tone-blue">
+              <div class="timeline-node" aria-hidden="true"><span><svg viewBox="0 0 24 24" focusable="false"><path d="M2 6l5.7 5.2L12 3l4.3 8.2L22 6l-2.6 11H4.6zM5 19h14v2H5z"/><circle cx="2" cy="5" r="1.6"/><circle cx="22" cy="5" r="1.6"/></svg></span></div>
+              <div class="timeline-banner"><span>第一章</span><small>Captive Flame</small></div>
+              <div class="timeline-content">
+                <p class="timeline-ages"><span class="timeline-age">カイロス 17→18歳</span><span class="timeline-age-separator"> ／ </span><span class="timeline-age">エステバン 21→22歳</span></p>
+                <ul>
+                  <li><span class="phrase">盗賊団の首領だった</span><span class="phrase"><span class="keep">カイロス</span>は</span><span class="phrase"><span class="keep">皇宮騎士団</span>への</span><span class="phrase">入団を強いられる。</span></li>
+                  <li><span class="phrase">入団から<span class="keep">1年</span>後、</span><span class="phrase"><span class="keep">カイロス</span>は</span><span class="phrase"><span class="keep">エステバン</span>の護衛に</span><span class="phrase">任命される。</span></li>
+                  <li><span class="phrase"><span class="keep">エステバン</span>は</span><span class="phrase"><span class="keep">2年</span>をかけて</span><span class="phrase">誰にも媚びない</span><span class="phrase"><span class="keep">カイロス</span>に</span><span class="phrase">不器用ながらも</span><span class="phrase">歩み寄る。</span></li>
+                </ul>
+              </div>
+              <span class="timeline-index" aria-hidden="true">01</span>
+            </article>
+            <article class="timeline-item reveal tone-wine">
+              <div class="timeline-node" aria-hidden="true"><span><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 1v20M6 21h12M2 6l10-2 10 2M5 6l-4 9h8L5 6zm14 0-4 9h8l-4-9z"/><path d="M.3 15h9.4a5 4 0 0 1-9.4 0zm14 0h9.4a5 4 0 0 1-9.4 0z"/></svg></span></div>
+              <div class="timeline-banner"><span>第二章</span><small>Judgement</small></div>
+              <div class="timeline-content">
+                <p class="timeline-ages"><span class="timeline-age">カイロス 20歳</span><span class="timeline-age-separator"> ／ </span><span class="timeline-age">エステバン 24歳</span></p>
+                <ul>
+                  <li><span class="phrase">伯爵家が</span><span class="phrase"><span class="keep">カイロス</span>を</span><span class="phrase">再び奴隷として</span><span class="phrase">連れ戻そうとする。</span></li>
+                  <li><span class="phrase">激怒した<span class="keep">エステバン</span>が</span><span class="phrase">伯爵家を処刑する。</span><span class="phrase"><span class="keep">カイロス</span>は</span><span class="phrase">彼の告白を受け入れる。</span></li>
+                  <li><span class="phrase">恋人になった後も</span><span class="phrase"><span class="keep">カイロス</span>は</span><span class="phrase">自分が誰かの</span><span class="phrase">身代わりではないかと</span><span class="phrase">疑い始める。</span></li>
+                  <li><span class="phrase"><span class="keep">エステバン</span>も</span><span class="phrase"><span class="keep">カイロス</span>の中に</span><span class="phrase">前世の<span class="keep">イグニス</span>を</span><span class="phrase">探しているのではないかと</span><span class="phrase">自問する。</span></li>
+                </ul>
+              </div>
+              <span class="timeline-index" aria-hidden="true">02</span>
+            </article>
+            <article class="timeline-item reveal tone-blue">
+              <div class="timeline-node" aria-hidden="true"><span><svg viewBox="0 0 24 24" focusable="false"><path d="M12 0C13.7 9 15 10.3 24 12 15 13.7 13.7 15 12 24 10.3 15 9 13.7 0 12 9 10.3 10.3 9 12 0Z"/></svg></span></div>
+              <div class="timeline-banner"><span>第三章</span><small>Sacred Wound</small></div>
+              <div class="timeline-content">
+                <p class="timeline-ages"><span class="timeline-age">カイロス 22歳</span><span class="timeline-age-separator"> ／ </span><span class="timeline-age">エステバン 26歳</span></p>
+                <ul>
+                  <li><span class="phrase">神罰で体調を崩した</span><span class="phrase"><span class="keep">エステバン</span>は</span><span class="phrase">苦しみを隠しきれなくなる。</span></li>
+                  <li><span class="phrase">倒れた<span class="keep">エステバン</span>を</span><span class="phrase">見つけた<span class="keep">カイロス</span>は、</span><span class="phrase">それでも平気なふりをする</span><span class="phrase">彼に言葉を失う。</span></li>
+                  <li><span class="phrase">町娘が<span class="keep">カイロス</span>に</span><span class="phrase">想いを寄せたことから</span><span class="phrase">二人の仲が</span><span class="phrase">ぎくしゃくし始める。</span></li>
+                  <li><span class="phrase">町娘と談笑する</span><span class="phrase"><span class="keep">カイロス</span>を見た</span><span class="phrase"><span class="keep">エステバン</span>は</span><span class="phrase">身を引こうと</span><span class="phrase">別れを切り出す。</span></li>
+                  <li><span class="phrase">逆上した<span class="keep">カイロス</span>が</span><span class="phrase"><span class="keep">エステバン</span>を殴り、</span><span class="phrase">二人は喧嘩別れする。</span></li>
+                </ul>
+              </div>
+              <span class="timeline-index" aria-hidden="true">03</span>
+            </article>
+            <article class="timeline-item reveal tone-wine">
+              <div class="timeline-node" aria-hidden="true"><span><svg viewBox="0 0 24 24" focusable="false"><path d="M12 .5l2.1 3-1 4 6.4-1 2 1.7-2 1.8-6.4-.9L14 17l-2 6.5-2-6.5.9-7.9-6.4.9-2-1.8 2-1.7 6.4 1-1-4z"/></svg></span></div>
+              <div class="timeline-banner"><span>最終章</span><small>Requiem and Rebirth</small></div>
+              <div class="timeline-content">
+                <p class="timeline-ages"><span class="timeline-age">カイロス 23→25歳</span><span class="timeline-age-separator"> ／ </span><span class="timeline-age">エステバン 27→29歳</span></p>
+                <ul>
+                  <li><span class="phrase"><span class="keep">エステバン</span>が姿を消し、</span><span class="phrase">帝国中で捜索が始まる。</span></li>
+                  <li><span class="phrase"><span class="keep">2年</span>後に再会した</span><span class="phrase"><span class="keep">エステバン</span>を</span><span class="phrase"><span class="keep">カイロス</span>は</span><span class="phrase">連れ戻そうとする。</span></li>
+                  <li><span class="phrase">初めて拒まれた</span><span class="phrase"><span class="keep">カイロス</span>は</span><span class="phrase">泣きながら彼にすがる。</span><span class="phrase">二人は再び</span><span class="phrase">恋人同士に戻る。</span></li>
+                  <li><span class="phrase">帰還後の<span class="keep">エステバン</span>は</span><span class="phrase">神罰によって</span><span class="phrase">昏睡状態に陥り、</span><span class="phrase">命の危機にさらされる。</span></li>
+                  <li><span class="phrase">皇帝が神官や魔法使いを</span><span class="phrase">呼び集めても</span><span class="phrase">治療法は見つからない。</span></li>
+                  <li><span class="phrase"><span class="keep">エステバン</span>の命を</span><span class="phrase">蝕んでいるのは</span><span class="phrase">聖印ではなく</span><span class="phrase"><span class="keep">アウァールス</span>の呪いだと</span><span class="phrase"><span class="keep">アイゼア</span>が明かす。</span></li>
+                  <li><span class="phrase"><span class="keep">カイロス</span>は</span><span class="phrase">前世を追体験し、</span><span class="phrase">自分が<span class="keep">イグニス</span>だったと知る。</span></li>
+                  <li><span class="phrase"><span class="keep">カイロス</span>が</span><span class="phrase"><span class="keep">アウァールス</span>を倒し、</span><span class="phrase"><span class="keep">エステバン</span>の呪いが解ける。</span></li>
+                </ul>
+              </div>
+              <span class="timeline-index" aria-hidden="true">04</span>
+            </article>
+            <article class="timeline-item reveal tone-blue">
+              <div class="timeline-node" aria-hidden="true"><span><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1c-6 5-3 8 0 13 3-5 6-8 0-13Zm-1 14C8 10 9 6 4 5c-5-1-4 9 1 8-2-3 1-5 6 2Zm2 0c3-5 2-9 7-10 5-1 4 9-1 8 2-3-1-5-6 2Zm-7 2h12v-2H6zm6 6c-1.9-1.7-2.2-3-2-5h4c.2 2-.1 3.3-2 5ZM9 18c-1.7 3-4 4-5 1 2 0 2-1 5-1Zm6 0c1.7 3 4 4 5 1-2 0-2-1-5-1Z"/></svg></span></div>
+              <div class="timeline-banner"><span>外伝</span><small>After the Vow</small></div>
+              <div class="timeline-content">
+                <p class="timeline-ages"><span class="timeline-age">カイロス 26歳</span><span class="timeline-age-separator"> ／ </span><span class="timeline-age">エステバン 30歳</span></p>
+                <ul>
+                  <li><span class="phrase"><span class="keep">エステバン</span>が</span><span class="phrase"><span class="keep">セレスティア帝国</span>の</span><span class="phrase">皇帝に即位する。</span></li>
+                  <li><span class="phrase">結婚した二人は</span><span class="phrase">養子を迎えて</span><span class="phrase">家族として暮らし始める。</span></li>
+                </ul>
+              </div>
+              <span class="timeline-index" aria-hidden="true">05</span>
+            </article>
+          </div>
+          <article class="if-branch reveal">
+            <div class="if-symbol" aria-hidden="true"><span>♡</span><i></i></div>
+            <div>
+              <p class="section-eyebrow">Alternate ending — IF</p>
+              <h3>選び直せなかった世界</h3>
+              <p class="timeline-ages"><span class="timeline-age">カイロス 25歳</span><span class="timeline-age-separator"> ／ </span><span class="timeline-age">エステバン 29歳（享年）</span></p>
+              <ul>
+                <li><span class="phrase"><span class="keep">エステバン</span>は</span><span class="phrase"><span class="keep">カイロス</span>と喧嘩別れしたまま</span><span class="phrase">息を引き取る。</span></li>
+                <li><span class="phrase"><span class="keep">カイロス</span>は</span><span class="phrase">多くの相手と</span><span class="phrase">身体だけの関係を重ねて</span><span class="phrase">荒れた日々を送る。</span></li>
+                <li><span class="phrase">周囲から嘲笑を浴びる中、</span><span class="phrase">戦場で重傷を負う。</span></li>
+                <li><span class="phrase">死を目前にして</span><span class="phrase">ようやく<span class="keep">エステバン</span>の</span><span class="phrase">愛を悟った<span class="keep">カイロス</span>は</span><span class="phrase">そんな自分を嘲りながら</span><span class="phrase">息絶える。</span></li>
+              </ul>
+            </div>
+          </article>
+          <div class="chronology-close reveal">
+            <span aria-hidden="true">❦</span>
+            <p><span class="phrase">愛する人を救うために罪を犯し、</span><span class="phrase">未来のために今を捨てるのか。</span></p>
+            <small>Two souls, one choice — again.</small>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-crest" aria-hidden="true"><svg viewBox="0 0 48 70" aria-hidden="true" focusable="false"><use href="#insignia"/></svg><i></i></div>
+      <a href="#top" class="footer-title">Chained by Fate</a>
+      <p><span class="phrase">カイロス × エステバン</span><span class="footer-separator" aria-hidden="true"> | </span><span class="phrase">セレスティア帝国 公式物語資料</span></p>
+      <nav aria-label="フッターナビゲーション"><a href="#story">物語</a><a href="#world">世界観</a><a href="#faith">宗教観</a><a href="#terms">用語</a><a href="#characters">人物</a><a href="#bond">関係性</a><a href="#chronology">時系列</a></nav>
+      <p class="copyright">All characters and artworks belong to their respective creator and artists.</p>
+      <a href="#top" class="back-to-top" aria-label="ページ上部へ戻る"><span>↑</span> Back to top</a>
+    </footer>
+    <script src="script.js" defer=""></script>
+  </body>
+</html>
